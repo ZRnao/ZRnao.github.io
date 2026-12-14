@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>當冲戰神特級奧義寶典</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Microsoft JhengHei', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            base: '#080d1a',
+            surface: '#0f172a',
+            elevated: '#1e293b',
+            up: {
+              DEFAULT: '#ef4444',
+              light: '#f87171',
+              bg: 'rgba(239, 68, 68, 0.14)',
+              border: 'rgba(239, 68, 68, 0.38)'
+            },
+            down: {
+              DEFAULT: '#10b981',
+              light: '#34d399',
+              bg: 'rgba(16, 185, 129, 0.14)',
+              border: 'rgba(16, 185, 129, 0.38)'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #080d1a;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+    /* 全站高對比純白文字與深色控制項 */
+    label, span, p, div, h1, h2, h3, th, td, button, input, select {
+      color-scheme: dark;
+    }
+    input, select {
+      color: #ffffff !important;
+      background-color: #131c31;
+    }
+    select option {
+      background-color: #0f172a;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+
+    /* 第二層：左右 50% / 50% 嚴格對稱卡片與像素級一致輸入格 */
+    .sym-dual-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    @media (min-width: 1024px) {
+      .sym-dual-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .card {
+      background-color: #0f172a;
+      border: 1px solid #2a3954;
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.55);
+    }
+    .card-header-row {
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #24324a;
+    }
+    .entry-box, .tier-box, .exit-box {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #334463;
+      background-color: #162138;
+    }
+    .sub-header-row {
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .sym-pair-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .sym-field-shell {
+      height: 46px;
+      display: flex;
+      align-items: center;
+      border-radius: 10px;
+      border: 1px solid #3f5275;
+      background-color: #0c1324;
+      overflow: hidden;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .sym-field-shell:focus-within {
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.25);
+    }
+    .sym-step-btn {
+      width: 38px;
+      height: 100%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      background-color: #16223a;
+      transition: background-color 0.15s ease;
+    }
+    .sym-step-btn:hover {
+      background-color: #253659;
+    }
+    .sym-input-core {
+      width: 100%;
+      min-width: 0;
+      height: 100%;
+      border: none;
+      background: transparent !important;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff !important;
+      padding: 0 4px;
+    }
+    .sym-input-core:focus {
+      outline: none;
+    }
+    .sym-unit-tag {
+      padding-right: 10px;
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    /* 右側 20 檔捲動區 */
+    .tiers-scroll-area {
+      height: 308px;
+      overflow-y: auto;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tiers-scroll-area::-webkit-scrollbar {
+      width: 6px;
+    }
+    .tiers-scroll-area::-webkit-scrollbar-track {
+      background: #0c1324;
+      border-radius: 9999px;
+    }
+    .tiers-scroll-area::-webkit-scrollbar-thumb {
+      background: #475b82;
+      border-radius: 9999px;
+    }
+    .tiers-scroll-area::-webkit-scrollbar-thumb:hover {
+      background: #647aa6;
+    }
+
+    /* 提示訊息框 */
+    #toast-banner {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-rose-500/30 selection:text-rose-100 pb-16">
+
+  <!-- 複製成功提示氣泡 -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 rounded-xl bg-slate-800 border border-amber-400/60 px-4 py-2.5 text-xs font-bold text-white shadow-2xl">
+    戰報摘要已複製到剪貼簿
+  </div>
+
+  <!-- 第一層：置中頂部控制台 -->
+  <header class="border-b border-slate-700/90 bg-surface/95 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-5">
+
+      <!-- 頂部標題列：置中主視覺 + 右側操作按鈕 -->
+      <div class="relative flex flex-col lg:flex-row items-center justify-between gap-4">
+        <!-- 左側平衡佔位（大螢幕維持標題絕對置中） -->
+        <div class="hidden lg:flex items-center gap-2 w-56">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-rose-600/30 to-amber-500/30 border border-amber-400/50 text-amber-200 text-xs font-bold shadow-inner">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            極速精算版
+          </span>
+        </div>
+
+        <!-- 置中主標題與副標題 -->
+        <div class="text-center">
+          <div class="inline-flex lg:hidden items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-rose-600/30 to-amber-500/30 border border-amber-400/50 text-amber-200 text-xs font-bold mb-2">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            極速精算版
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            當冲戰神特級奧義寶典
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-200 mt-1">
+            日結逐筆無條件捨去精算 • 多層網格損益線即時推演
+          </p>
+        </div>
+
+        <!-- 右側精巧工具按鈕 -->
+        <div class="flex items-center justify-center lg:justify-end gap-2 w-full lg:w-56">
+          <button type="button" onclick="copyBattleReport()"
+            class="px-3 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-xs font-bold text-white shadow transition">
+            複製戰報摘要
+          </button>
+          <button type="button" onclick="resetDefaults()"
+            class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-500 text-xs font-bold text-white transition">
+            恢復預設值
+          </button>
+        </div>
+      </div>
+
+      <!-- 參數設定列（4 欄嚴格等寬對稱網格） -->
+      <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- 參數 1：手續費折數（折） -->
+        <div class="rounded-xl bg-slate-800/95 border border-slate-600 px-3.5 py-2.5">
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="cfg-discount" class="text-xs font-bold text-white">手續費折數（折）</label>
+            <span id="effective-fee-rate" class="font-mono text-[11px] font-bold text-amber-300">單邊 0.0399%</span>
+          </div>
+          <input id="cfg-discount" type="number" step="0.1" min="0.1" max="10" value="2.8" oninput="onParamChange()"
+            class="w-full h-9 rounded-lg bg-slate-950 border border-slate-500 px-3 font-mono text-sm font-extrabold text-white focus:border-blue-400 focus:outline-none">
+        </div>
+
+        <!-- 參數 2：交易稅率 -->
+        <div class="rounded-xl bg-slate-800/95 border border-slate-600 px-3.5 py-2.5">
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="cfg-tax" class="text-xs font-bold text-white">交易稅率</label>
+            <span class="text-[11px] font-semibold text-slate-300">賣出課徵</span>
+          </div>
+          <select id="cfg-tax" onchange="onParamChange()"
+            class="w-full h-9 rounded-lg bg-slate-950 border border-slate-500 px-2.5 font-mono text-xs sm:text-sm font-extrabold text-white focus:border-blue-400 focus:outline-none cursor-pointer">
+            <option value="0.1" selected>0.10%（千分之一）</option>
+            <option value="0.15">0.15%（千分之1.5）</option>
+            <option value="0.3">0.30%（千分之三）</option>
+          </select>
+        </div>
+
+        <!-- 參數 3：升降單位（Tick） -->
+        <div class="rounded-xl bg-slate-800/95 border border-slate-600 px-3.5 py-2.5">
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="cfg-tick" class="text-xs font-bold text-white">升降單位（Tick）</label>
+            <span id="active-tick-display" class="font-mono text-[11px] font-bold text-blue-300">目前 0.01 元</span>
+          </div>
+          <select id="cfg-tick" onchange="onParamChange()"
+            class="w-full h-9 rounded-lg bg-slate-950 border border-slate-500 px-2.5 font-mono text-xs sm:text-sm font-extrabold text-white focus:border-blue-400 focus:outline-none cursor-pointer">
+            <option value="0.01" selected>0.01 元</option>
+            <option value="auto">依股價自動跳檔（0.01 / 0.05 / 0.1 / 0.5 / 1 / 5）</option>
+            <option value="0.05">0.05 元</option>
+            <option value="0.1">0.10 元</option>
+            <option value="0.5">0.50 元</option>
+          </select>
+        </div>
+
+        <!-- 參數 4：交割現金上限（萬元） + 最低手續費 -->
+        <div class="rounded-xl bg-slate-800/95 border border-slate-600 px-3.5 py-2.5">
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="cfg-cap" class="text-xs font-bold text-white">交割現金上限（萬元）</label>
+            <span class="text-[11px] font-semibold text-slate-300">最低手續費</span>
+          </div>
+          <div class="flex items-center gap-2 h-9">
+            <input id="cfg-cap" type="number" step="5" min="5" max="9999" value="100" oninput="onParamChange()"
+              class="w-1/2 h-full rounded-lg bg-slate-950 border border-slate-500 px-2.5 font-mono text-sm font-extrabold text-white focus:border-blue-400 focus:outline-none">
+            <div class="w-1/2 h-full grid grid-cols-2 rounded-lg bg-slate-950 border border-slate-500 p-0.5">
+              <button id="btn-minfee-1" type="button" onclick="setMinFee(1)"
+                class="rounded font-mono text-xs font-bold bg-blue-600 text-white transition">
+                1元
+              </button>
+              <button id="btn-minfee-20" type="button" onclick="setMinFee(20)"
+                class="rounded font-mono text-xs font-bold text-white hover:bg-slate-800 transition">
+                20元
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+
+    <!-- 第二層：左右 50% / 50% 嚴格對稱建倉與加碼雙卡 -->
+    <section class="sym-dual-grid">
+
+      <!-- 左側卡片：首筆建倉設定 -->
+      <div class="card">
+        <div>
+          <!-- 頂部列（固定高度 36px，與右側完全水平對齊） -->
+          <div class="card-header-row">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-up/20 border border-up/50 text-up-light font-mono text-xs font-extrabold flex items-center justify-center">1</span>
+              <h2 class="text-base font-extrabold text-white">首筆建倉設定</h2>
+            </div>
+
+            <!-- 做多 / 做空雙態切換按鈕 -->
+            <div class="inline-grid grid-cols-2 rounded-lg bg-slate-950 border border-slate-600 p-0.5">
+              <button id="btn-dir-long" type="button" onclick="setDirection('long')"
+                class="px-2.5 py-1 rounded-md text-xs font-bold bg-up text-white transition">
+                做多（先買後賣）
+              </button>
+              <button id="btn-dir-short" type="button" onclick="setDirection('short')"
+                class="px-2.5 py-1 rounded-md text-xs font-bold text-white hover:bg-slate-800 transition">
+                做空（先賣後買）
+              </button>
+            </div>
+          </div>
+
+          <!-- 首筆輸入框容器（.entry-box） -->
+          <div class="entry-box">
+            <div class="sub-header-row">
+              <span class="text-xs font-extrabold text-white">首筆主力部位</span>
+              <span id="first-buy-est" class="font-mono text-xs font-bold text-amber-300">首筆金額：230,000 元</span>
+            </div>
+
+            <!-- 2 欄嚴格對稱輸入格：首筆張數 & 首筆單價（完全一樣大、高度 46px） -->
+            <div class="sym-pair-grid">
+              <div>
+                <label for="input-first-lots" class="block text-xs font-bold text-white mb-1.5">首筆張數</label>
+                <div class="sym-field-shell">
+                  <button type="button" onclick="stepLots('input-first-lots', -1, 1)" class="sym-step-btn">-1</button>
+                  <input id="input-first-lots" type="number" min="1" step="1" value="10" oninput="onParamChange()" class="sym-input-core">
+                  <span class="sym-unit-tag">張</span>
+                  <button type="button" onclick="stepLots('input-first-lots', 1, 1)" class="sym-step-btn">+1</button>
+                </div>
+              </div>
+
+              <div>
+                <label for="input-first-price" class="block text-xs font-bold text-white mb-1.5">首筆單價</label>
+                <div class="sym-field-shell">
+                  <button type="button" onclick="stepPrice('input-first-price', -1)" class="sym-step-btn text-down-light">-1</button>
+                  <input id="input-first-price" type="number" min="0.01" step="0.01" value="23.00" oninput="onParamChange()" class="sym-input-core">
+                  <span class="sym-unit-tag">元</span>
+                  <button type="button" onclick="stepPrice('input-first-price', 1)" class="sym-step-btn text-up-light">+1</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 出場模擬容器（.exit-box） -->
+          <div class="exit-box mt-3">
+            <div class="sub-header-row">
+              <label for="input-exit-price" class="text-xs font-extrabold text-white">預計出場單價</label>
+              <div class="flex items-center gap-1.5 font-mono text-[11px] font-bold">
+                <span id="exit-tick-badge" class="px-2 py-0.5 rounded-full bg-up-bg border border-up-border text-up-light">距損益線 +21 檔</span>
+                <span id="exit-pct-badge" class="px-2 py-0.5 rounded-full bg-slate-900 border border-slate-600 text-white">較首筆 +0.65%</span>
+              </div>
+            </div>
+
+            <!-- 預計出場單價輸入框（高度 46px） -->
+            <div class="sym-field-shell">
+              <button type="button" onclick="stepPrice('input-exit-price', -5)" class="sym-step-btn text-down-light border-r border-slate-700">-5</button>
+              <button type="button" onclick="stepPrice('input-exit-price', -1)" class="sym-step-btn text-down-light">-1</button>
+              <input id="input-exit-price" type="number" min="0.01" step="0.01" value="23.15" oninput="onParamChange()" class="sym-input-core text-lg">
+              <span class="sym-unit-tag">元</span>
+              <button type="button" onclick="stepPrice('input-exit-price', 1)" class="sym-step-btn text-up-light">+1</button>
+              <button type="button" onclick="stepPrice('input-exit-price', 5)" class="sym-step-btn text-up-light border-l border-slate-700">+5</button>
+            </div>
+
+            <!-- 5 個一鍵帶入按鈕 -->
+            <div class="mt-2.5 grid grid-cols-5 gap-1.5 text-[11px] font-bold">
+              <button type="button" onclick="applyExitPreset('be')"
+                class="py-1.5 px-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 transition truncate">
+                最小正獲利線
+              </button>
+              <button type="button" onclick="applyExitPreset('stop1')"
+                class="py-1.5 px-1 rounded-lg bg-down-bg hover:bg-emerald-500/30 border border-down-border text-down-light transition truncate">
+                短線止損 1%
+              </button>
+              <button type="button" onclick="applyExitPreset('stop3')"
+                class="py-1.5 px-1 rounded-lg bg-up-bg hover:bg-rose-500/30 border border-up-border text-up-light transition truncate">
+                停損防線 3%
+              </button>
+              <button type="button" onclick="applyExitPreset('stop5')"
+                class="py-1.5 px-1 rounded-lg bg-rose-950/80 hover:bg-rose-900 border border-rose-500/60 text-rose-200 transition truncate">
+                停損防線 5%
+              </button>
+              <button type="button" onclick="applyExitPreset('tp10')"
+                class="py-1.5 px-1 rounded-lg bg-slate-900 hover:bg-slate-700 border border-slate-500 text-white transition truncate">
+                順向 +1%
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 左卡底部摘要列（與右卡底部完全對齊） -->
+        <div class="mt-4 pt-3 border-t border-slate-700/80 grid grid-cols-3 gap-2 text-center">
+          <div class="rounded-xl bg-slate-900/90 border border-slate-700 py-2 px-2">
+            <div class="text-[11px] font-semibold text-slate-300">首筆張數</div>
+            <div id="left-foot-lots" class="font-mono text-xs sm:text-sm font-extrabold text-white mt-0.5">10 張</div>
+          </div>
+          <div class="rounded-xl bg-slate-900/90 border border-slate-700 py-2 px-2">
+            <div class="text-[11px] font-semibold text-slate-300">單筆損益線</div>
+            <div id="left-foot-be" class="font-mono text-xs sm:text-sm font-extrabold text-amber-300 mt-0.5">23.05 元</div>
+          </div>
+          <div class="rounded-xl bg-slate-900/90 border border-slate-700 py-2 px-2">
+            <div class="text-[11px] font-semibold text-slate-300">預計出場價</div>
+            <div id="left-foot-exit" class="font-mono text-xs sm:text-sm font-extrabold text-blue-300 mt-0.5">23.15 元</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右側卡片：分批加碼設定（最多 20 檔） -->
+      <div class="card">
+        <div>
+          <!-- 頂部列（固定高度 36px，與左側頂部列完全水平對齊） -->
+          <div class="card-header-row">
+            <div class="flex items-center gap-2">
+              <h2 class="text-base font-extrabold text-white">分批加碼設定</h2>
+              <span id="tier-count-badge" class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 font-mono text-xs font-bold text-amber-200">
+                已開 1 / 20 檔
+              </span>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="auto铺ThreeTiers()" title="依首筆逆向 1%、2%、3% 連鋪 3 檔加碼"
+                class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-500 text-[11px] font-bold text-amber-200 transition">
+                一鍵連鋪 3 檔
+              </button>
+              <button id="btn-add-tier" type="button" onclick="addNewTier()"
+                class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-[11px] font-bold text-white shadow transition">
+                + 新增一檔
+              </button>
+              <button type="button" onclick="clearAllAddTiers()"
+                class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-500 text-[11px] font-bold text-white transition">
+                全清加碼
+              </button>
+            </div>
+          </div>
+
+          <!-- 固定高度可捲動區（支援最多 20 檔加碼，每檔輸入格與左側像素級對稱） -->
+          <div id="add-tiers-container" class="tiers-scroll-area">
+            <!-- 由腳本動態生成第 1 ～ 20 檔加碼 -->
+          </div>
+        </div>
+
+        <!-- 右卡底部摘要列（與左卡底部完全對齊） -->
+        <div class="mt-4 pt-3 border-t border-slate-700/80 grid grid-cols-3 gap-2 text-center">
+          <div class="rounded-xl bg-slate-900/90 border border-slate-700 py-2 px-2">
+            <div class="text-[11px] font-semibold text-slate-300">加碼總張數</div>
+            <div id="right-foot-addlots" class="font-mono text-xs sm:text-sm font-extrabold text-amber-300 mt-0.5">10 張</div>
+          </div>
+          <div class="rounded-xl bg-slate-900/90 border border-slate-700 py-2 px-2">
+            <div class="text-[11px] font-semibold text-slate-300">加碼投入金額</div>
+            <div id="right-foot-addamt" class="font-mono text-xs sm:text-sm font-extrabold text-white mt-0.5">228,000 元</div>
+          </div>
+          <div class="rounded-xl bg-slate-900/90 border border-slate-700 py-2 px-2">
+            <div class="text-[11px] font-semibold text-slate-300">整合總張數</div>
+            <div id="right-foot-totallots" class="font-mono text-xs sm:text-sm font-extrabold text-blue-300 mt-0.5">20 張</div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 第三層：四欄等高關鍵指標看板 + 視覺化攻防光譜條 -->
+    <section class="space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+
+        <!-- 指標 1：整合損益兩平線（最小正獲利出場價） -->
+        <div class="rounded-2xl bg-surface border border-amber-500/50 p-4 flex flex-col justify-between shadow">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-amber-300">整合損益兩平線</span>
+              <span id="kpi-be-shift" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-down-bg text-down-light border border-down-border">
+                移動 11 檔
+              </span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-2">
+              <span id="kpi-merged-be" class="font-mono text-2xl sm:text-3xl font-extrabold text-amber-300">22.94</span>
+              <span class="text-xs font-bold text-slate-200">元</span>
+            </div>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-slate-700/80 flex justify-between text-[11px] font-mono text-white">
+            <span id="kpi-be-profit">轉正淨利 +131 元</span>
+            <span id="kpi-single-be" class="text-slate-300">原線 23.05</span>
+          </div>
+        </div>
+
+        <!-- 指標 2：整合平均成本（純均價 vs. 含稅費成本價） -->
+        <div class="rounded-2xl bg-surface border border-slate-700 p-4 flex flex-col justify-between shadow">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-white">整合平均成本</span>
+              <span id="kpi-total-lots-badge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-slate-800 text-blue-300 border border-slate-600">
+                共 20 張
+              </span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-2">
+              <span id="kpi-merged-avg" class="font-mono text-2xl sm:text-3xl font-extrabold text-white">22.900</span>
+              <span class="text-xs font-bold text-slate-200">元（純均價）</span>
+            </div>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-slate-700/80 flex justify-between text-[11px] font-mono text-white">
+            <span id="kpi-cost-price">含稅費 22.941</span>
+            <span id="kpi-friction-pct" class="text-slate-300">單趟成本 0.18%</span>
+          </div>
+        </div>
+
+        <!-- 指標 3：累計投入金額（資金水位監控） -->
+        <div class="rounded-2xl bg-surface border border-slate-700 p-4 flex flex-col justify-between shadow">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-blue-300">累計投入金額</span>
+              <span id="cap-badge" class="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-down-bg text-down-light border border-down-border">
+                安全 45.8%
+              </span>
+            </div>
+            <div id="kpi-invested" class="font-mono text-2xl sm:text-3xl font-extrabold text-white mt-2">458,182 元</div>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-slate-700/80">
+            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden mb-1.5">
+              <div id="cap-bar" class="h-full rounded-full bg-down transition-all duration-300" style="width: 45.8%"></div>
+            </div>
+            <div class="flex justify-between text-[11px] font-mono text-white">
+              <span id="cap-limit-label">上限 100 萬</span>
+              <span id="cap-remain-label" class="text-slate-300">剩餘 541,818 元</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 指標 4：三道停損防線預估虧損 -->
+        <div class="rounded-2xl bg-surface border border-up-border p-4 flex flex-col justify-between shadow">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-up-light">三道停損防線預估虧損</span>
+              <span class="text-[11px] font-semibold text-slate-300">含雙邊稅費</span>
+            </div>
+            <div class="mt-2 space-y-1 font-mono text-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-sans font-bold text-down-light">短線止損 1%（均價）</span>
+                <span><strong id="kpi-stop1-p" class="text-white">22.67</strong> <span id="kpi-stop1-l" class="text-down-light font-bold">(-5,383)</span></span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-sans font-bold text-up-light">停損防線 3%（首筆）</span>
+                <span><strong id="kpi-stop3-p" class="text-white">22.31</strong> <span id="kpi-stop3-l" class="text-down-light font-bold">(-12,576)</span></span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-sans font-bold text-rose-300">停損防線 5%（首筆）</span>
+                <span><strong id="kpi-stop5-p" class="text-white">21.85</strong> <span id="kpi-stop5-l" class="text-down-light font-bold">(-21,767)</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 全寬精巧「價格攻防位置光譜條」 -->
+      <div class="rounded-2xl bg-surface border border-slate-700 px-5 py-4 shadow">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold text-white">價格攻防位置光譜條</span>
+            <span class="text-[11px] text-slate-300">（左側防守警戒區 ➔ 損益兩平樞紐 ➔ 右側獲利收割區）</span>
+          </div>
+          <span id="spectrum-summary" class="font-mono text-xs font-bold text-amber-300">目前出場價位於獲利區</span>
+        </div>
+
+        <div class="relative pt-6 pb-6">
+          <!-- 光譜漸層主軌道 -->
+          <div class="h-3 w-full rounded-full bg-gradient-to-r from-rose-900 via-amber-500/60 to-red-500 border border-slate-600 relative">
+            <!-- 5% 停損標記 -->
+            <div id="mark-stop5" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center" style="left: 6%;">
+              <span class="mb-4 px-1.5 py-0.5 rounded bg-rose-950 border border-rose-500/60 font-mono text-[10px] font-bold text-rose-200 whitespace-nowrap">5%止損</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-400 ring-2 ring-slate-950"></span>
+              <span id="mark-stop5-val" class="mt-3 font-mono text-[10px] font-bold text-rose-300">21.85</span>
+            </div>
+
+            <!-- 3% 停損標記 -->
+            <div id="mark-stop3" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center" style="left: 24%;">
+              <span class="mb-4 px-1.5 py-0.5 rounded bg-slate-900 border border-rose-400/50 font-mono text-[10px] font-bold text-rose-300 whitespace-nowrap">3%止損</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-300 ring-2 ring-slate-950"></span>
+              <span id="mark-stop3-val" class="mt-3 font-mono text-[10px] font-bold text-slate-200">22.31</span>
+            </div>
+
+            <!-- 1% 短線止損標記 -->
+            <div id="mark-stop1" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center" style="left: 40%;">
+              <span class="mb-4 px-1.5 py-0.5 rounded bg-slate-900 border border-emerald-400/50 font-mono text-[10px] font-bold text-emerald-300 whitespace-nowrap">1%短損</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-slate-950"></span>
+              <span id="mark-stop1-val" class="mt-3 font-mono text-[10px] font-bold text-slate-200">22.67</span>
+            </div>
+
+            <!-- 整合均價標記 -->
+            <div id="mark-avg" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center" style="left: 52%;">
+              <span class="mb-4 px-1.5 py-0.5 rounded bg-slate-900 border border-slate-500 font-mono text-[10px] font-bold text-white whitespace-nowrap">整合均價</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-white ring-2 ring-slate-950"></span>
+              <span id="mark-avg-val" class="mt-3 font-mono text-[10px] font-bold text-slate-200">22.90</span>
+            </div>
+
+            <!-- 最小正獲利線標記 -->
+            <div id="mark-be" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center" style="left: 58%;">
+              <span class="mb-4 px-1.5 py-0.5 rounded bg-amber-500/25 border border-amber-400 font-mono text-[10px] font-extrabold text-amber-200 whitespace-nowrap">損益線</span>
+              <span class="w-3 h-3 rounded-full bg-amber-400 ring-2 ring-slate-950"></span>
+              <span id="mark-be-val" class="mt-3 font-mono text-[10px] font-extrabold text-amber-300">22.94</span>
+            </div>
+
+            <!-- 預計出場價游標 -->
+            <div id="mark-exit" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center z-10 transition-all duration-200" style="left: 78%;">
+              <span class="mb-4 px-2 py-0.5 rounded bg-blue-600 border border-blue-300 font-mono text-[10px] font-extrabold text-white shadow whitespace-nowrap">預計出場</span>
+              <span class="w-3.5 h-3.5 rounded-full bg-blue-400 ring-2 ring-white shadow"></span>
+              <span id="mark-exit-val" class="mt-3 font-mono text-[10px] font-extrabold text-blue-300">23.15</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第四層：左右 50% / 50% 逐行對齊實戰對照卡 -->
+    <section class="sym-dual-grid">
+
+      <!-- 左卡：模式一：僅持首筆（未加碼） -->
+      <div class="card">
+        <div>
+          <div class="card-header-row">
+            <h2 class="text-base font-extrabold text-white">模式一：僅持首筆（未加碼）</h2>
+            <span id="m1-badge" class="px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-600 font-mono text-xs font-bold text-slate-200">
+              基準單筆部位
+            </span>
+          </div>
+
+          <div class="divide-y divide-slate-700/80 text-xs sm:text-sm font-mono">
+            <div class="py-2.5 flex items-center justify-between">
+              <span class="font-sans font-semibold text-slate-200">總張數／總股數</span>
+              <span id="m1-shares" class="font-bold text-white">10 張（10,000 股）</span>
+            </div>
+            <div class="py-2.5 flex items-center justify-between">
+              <span class="font-sans font-semibold text-slate-200">買進總投入成本（含手續費）</span>
+              <span id="m1-buy-cost" class="font-bold text-white">230,091 元</span>
+            </div>
+            <div class="py-2.5 flex items-center justify-between">
+              <span class="font-sans font-semibold text-slate-200">預計出場淨收金額（扣稅費）</span>
+              <span id="m1-sell-net" class="font-bold text-white">231,177 元</span>
+            </div>
+            <div class="py-2.5 flex items-center justify-between">
+              <span class="font-sans font-semibold text-slate-200">雙邊總摩擦成本</span>
+              <span id="m1-friction" class="text-slate-200">414 元（費 183 + 稅 231）</span>
+            </div>
+            <div class="py-2.5 flex items-center justify-between">
+              <span class="font-sans font-semibold text-slate-200">系統顯示報酬率（%）</span>
+              <span id="m1-roi" class="font-extrabold text-up">+0.47%</span>
+            </div>
+            <div class="py-3 flex items-center justify-between bg-slate-800/70 rounded-xl px-3 mt-1">
+              <span class="font-sans font-extrabold text-white">最終實得淨損益</span>
+              <span id="m1-pnl" class="text-lg sm:text-xl font-extrabold text-up">+1,086 元</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-3 pt-2.5 border-t border-slate-700/80 flex items-center justify-between text-xs font-mono">
+          <span class="font-sans text-slate-300">未加碼最小正獲利線</span>
+          <span id="m1-be-foot" class="font-bold text-amber-300">23.05 元</span>
+        </div>
+      </div>
+
+      <!-- 右卡：模式二：整合全部（含加碼） -->
+      <div class="card border-blue-500/50">
+        <div>
+          <div class="card-header-row">
+            <h2 class="text-base font-extrabold text-blue-300">模式二：整合全部（含加碼）</h2>
+            <span id="m2-diff-badge" class="px-2.5 py-0.5 rounded-full bg-up-bg border border-up-border font-mono text-xs font-bold text-up-light">
+              較未加碼 +3,294 元
+            </span>
+          </div>
+
+          <div class="divide-y divide-slate-700/80 text-xs sm:text-sm font-mono">
+            <div class="py-2.5 flex items-center justify-between">
+              <span class="font-sans font-semibold text-slate-200">總張數／總股數</span>
+              <span id="m2-shares" class="font-bold text-white">20 張（20,000 股）</span>
+            </div>
+            <div class="py-2.5 flex items-center justify-between">
+              <span class="font-sans font-semibold text-slate-200">買進總投入成本（含手續費）</span>
+              <span id="m2-buy-cost" class="font-bold text-white">458,182 元</span>
+            </div>
+            <div class="py-2.5 flex items-center justify-between">
+              <span class="font-sans font-semibold text-slate-200">預計出場淨收金額（扣稅費）</span>
+              <span id="m2-sell-net" class="font-bold text-white">462,353 元</span>
+            </div>
+            <div class="py-2.5 flex items-center justify-between">
+              <span class="font-sans font-semibold text-slate-200">雙邊總摩擦成本</span>
+              <span id="m2-friction" class="text-slate-200">829 元（費 366 + 稅 463）</span>
+            </div>
+            <div class="py-2.5 flex items-center justify-between">
+              <span class="font-sans font-semibold text-slate-200">系統顯示報酬率（%）</span>
+              <span id="m2-roi" class="font-extrabold text-up">+0.91%</span>
+            </div>
+            <div class="py-3 flex items-center justify-between bg-slate-800/90 border border-blue-500/30 rounded-xl px-3 mt-1">
+              <span class="font-sans font-extrabold text-white">最終實得淨損益</span>
+              <span id="m2-pnl" class="text-lg sm:text-xl font-extrabold text-up">+4,171 元</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-3 pt-2.5 border-t border-slate-700/80 flex items-center justify-between text-xs font-mono">
+          <span class="font-sans text-slate-300">加碼前後損益差額對比</span>
+          <span id="m2-diff-foot" class="font-extrabold text-up-light">+3,085 元</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 第五層：置中全寬「多價位快速階梯試算表」 -->
+    <section class="rounded-2xl bg-surface border border-slate-700 overflow-hidden shadow-lg">
+      <div class="p-5 border-b border-slate-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">多價位快速階梯試算表</h2>
+          <p class="text-xs text-slate-200 mt-0.5">點擊任一情境列，立即將該試算價位帶入「預計出場單價」並同步更新光譜位置</p>
+        </div>
+        <span id="ladder-active-tag" class="font-mono text-xs font-bold text-blue-300">目前試算出場單價：23.15 元</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-800 text-white border-b border-slate-700">
+              <th class="py-3 px-4 text-left font-extrabold">情境標籤</th>
+              <th class="py-3 px-4 text-right font-extrabold">試算價位</th>
+              <th class="py-3 px-4 text-right font-extrabold">較首筆跳動檔數</th>
+              <th class="py-3 px-4 text-right font-extrabold">模式一（未加碼）淨損益</th>
+              <th class="py-3 px-4 text-right font-extrabold">模式二（整合後）淨損益</th>
+              <th class="py-3 px-4 text-right font-extrabold">模式二報酬率</th>
+              <th class="py-3 px-4 text-center font-extrabold">操作</th>
+            </tr>
+          </thead>
+          <tbody id="ladder-tbody" class="divide-y divide-slate-700/70 font-mono">
+            <!-- 由腳本動態生成 -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'intraday_war_god_bible_v1';
+    const MAX_ADD_TIERS = 20;
+
+    let direction = 'long'; // 'long' | 'short'
+    let minFee = 1;         // 1 | 20
+    let addTiers = [
+      { lots: 10, price: 22.80 }
+    ];
+
+    let exitPresets = {
+      be: 22.94,
+      stop1: 22.67,
+      stop3: 22.31,
+      stop5: 21.85,
+      tp05: 23.01,
+      tp10: 23.13,
+      tp15: 23.24,
+      tp20: 23.36
+    };
+
+    let latestReportText = '';
+
+    function getAutoTick(price) {
+      if (price < 10) return 0.01;
+      if (price < 50) return 0.05;
+      if (price < 100) return 0.10;
+      if (price < 500) return 0.50;
+      if (price < 1000) return 1.00;
+      return 5.00;
+    }
+
+    function getTickSize(refPrice) {
+      const val = document.getElementById('cfg-tick').value;
+      if (val === 'auto') return getAutoTick(refPrice);
+      return parseFloat(val) || 0.01;
+    }
+
+    function snapToTick(price, tick) {
+      const inv = Math.round(1 / tick);
+      const snapped = Math.round(price * inv) / inv;
+      return Math.max(tick, Math.round(snapped * 100) / 100);
+    }
+
+    function fmtInt(n) {
+      return Math.round(n).toLocaleString('zh-TW');
+    }
+
+    function fmtSignedInt(n) {
+      const v = Math.round(n);
+      if (v > 0) return '+' + v.toLocaleString('zh-TW') + ' 元';
+      if (v < 0) return v.toLocaleString('zh-TW') + ' 元';
+      return '0 元';
+    }
+
+    function fmtSignedPct(p) {
+      const v = Math.round(p * 100) / 100;
+      if (v > 0) return '+' + v.toFixed(2) + '%';
+      return v.toFixed(2) + '%';
+    }
+
+    function fmtPrice(p) {
+      return (Math.round(p * 100) / 100).toFixed(2);
+    }
+
+    function saveState() {
+      try {
+        const state = {
+          direction,
+          minFee,
+          discount: document.getElementById('cfg-discount').value,
+          tax: document.getElementById('cfg-tax').value,
+          tick: document.getElementById('cfg-tick').value,
+          cap: document.getElementById('cfg-cap').value,
+          firstLots: document.getElementById('input-first-lots').value,
+          firstPrice: document.getElementById('input-first-price').value,
+          exitPrice: document.getElementById('input-exit-price').value,
+          addTiers
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // 忽略無痕模式儲存限制
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const s = JSON.parse(raw);
+        if (s.direction === 'long' || s.direction === 'short') direction = s.direction;
+        if (s.minFee === 1 || s.minFee === 20) minFee = s.minFee;
+        if (s.discount) document.getElementById('cfg-discount').value = s.discount;
+        if (s.tax) document.getElementById('cfg-tax').value = s.tax;
+        if (s.tick) document.getElementById('cfg-tick').value = s.tick;
+        if (s.cap) document.getElementById('cfg-cap').value = s.cap;
+        if (s.firstLots) document.getElementById('input-first-lots').value = s.firstLots;
+        if (s.firstPrice) document.getElementById('input-first-price').value = s.firstPrice;
+        if (s.exitPrice) document.getElementById('input-exit-price').value = s.exitPrice;
+        if (Array.isArray(s.addTiers) && s.addTiers.length > 0) {
+          addTiers = s.addTiers.slice(0, MAX_ADD_TIERS).map(t => ({
+            lots: Math.max(0, parseInt(t.lots) || 0),
+            price: Math.max(0.01, parseFloat(t.price) || 22.80)
+          }));
+        }
+      } catch (e) {
+        // 解析失敗則維持預設
+      }
+    }
+
+    function resetDefaults() {
+      direction = 'long';
+      minFee = 1;
+      document.getElementById('cfg-discount').value = '2.8';
+      document.getElementById('cfg-tax').value = '0.1';
+      document.getElementById('cfg-tick').value = '0.01';
+      document.getElementById('cfg-cap').value = '100';
+      document.getElementById('input-first-lots').value = '10';
+      document.getElementById('input-first-price').value = '23.00';
+      document.getElementById('input-exit-price').value = '23.15';
+      addTiers = [{ lots: 10, price: 22.80 }];
+      syncDirectionButtons();
+      syncMinFeeButtons();
+      renderAddTiers();
+      onParamChange();
+      showToast('已恢復預設參數設定');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function copyBattleReport() {
+      if (!latestReportText) return;
+      const ta = document.createElement('textarea');
+      ta.value = latestReportText;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('戰報摘要已複製到剪貼簿');
+      } catch (e) {
+        showToast('複製失敗，請手動選取畫面');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function syncDirectionButtons() {
+      const btnLong = document.getElementById('btn-dir-long');
+      const btnShort = document.getElementById('btn-dir-short');
+      if (direction === 'long') {
+        btnLong.className = 'px-2.5 py-1 rounded-md text-xs font-bold bg-up text-white transition';
+        btnShort.className = 'px-2.5 py-1 rounded-md text-xs font-bold text-white hover:bg-slate-800 transition';
+      } else {
+        btnShort.className = 'px-2.5 py-1 rounded-md text-xs font-bold bg-down text-white transition';
+        btnLong.className = 'px-2.5 py-1 rounded-md text-xs font-bold text-white hover:bg-slate-800 transition';
+      }
+    }
+
+    function syncMinFeeButtons() {
+      const b1 = document.getElementById('btn-minfee-1');
+      const b20 = document.getElementById('btn-minfee-20');
+      if (minFee === 1) {
+        b1.className = 'rounded font-mono text-xs font-bold bg-blue-600 text-white transition';
+        b20.className = 'rounded font-mono text-xs font-bold text-white hover:bg-slate-800 transition';
+      } else {
+        b20.className = 'rounded font-mono text-xs font-bold bg-blue-600 text-white transition';
+        b1.className = 'rounded font-mono text-xs font-bold text-white hover:bg-slate-800 transition';
+      }
+    }
+
+    function setDirection(dir) {
+      direction = dir;
+      syncDirectionButtons();
+      renderAddTiers();
+      onParamChange();
+    }
+
+    function setMinFee(val) {
+      minFee = val;
+      syncMinFeeButtons();
+      onParamChange();
+    }
+
+    function stepLots(id, delta, minVal) {
+      const el = document.getElementById(id);
+      const cur = parseInt(el.value) || 0;
+      el.value = Math.max(minVal, cur + delta);
+      onParamChange();
+    }
+
+    function stepPrice(id, tickSteps) {
+      const el = document.getElementById(id);
+      const cur = parseFloat(el.value) || 23.00;
+      const tick = getTickSize(cur);
+      const next = Math.max(tick, Math.round((cur + tickSteps * tick) * 100) / 100);
+      el.value = next.toFixed(2);
+      onParamChange();
+    }
+
+    function getFirstPrice() {
+      return Math.max(0.01, parseFloat(document.getElementById('input-first-price').value) || 23.00);
+    }
+
+    function getFirstLots() {
+      return Math.max(1, parseInt(document.getElementById('input-first-lots').value) || 10);
+    }
+
+    function addNewTier() {
+      if (addTiers.length >= MAX_ADD_TIERS) return;
+      const firstLots = getFirstLots();
+      const firstPrice = getFirstPrice();
+      const tick = getTickSize(firstPrice);
+      const stepIdx = addTiers.length + 1;
+      const mult = direction === 'long' ? (1 - 0.01 * stepIdx) : (1 + 0.01 * stepIdx);
+      const suggested = snapToTick(firstPrice * mult, tick);
+      addTiers.push({ lots: firstLots, price: suggested });
+      renderAddTiers();
+      onParamChange();
+      const box = document.getElementById('add-tiers-container');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function auto铺ThreeTiers() {
+      const firstLots = getFirstLots();
+      const firstPrice = getFirstPrice();
+      const tick = getTickSize(firstPrice);
+      const steps = [0.01, 0.02, 0.03];
+      addTiers = steps.map(pct => {
+        const mult = direction === 'long' ? (1 - pct) : (1 + pct);
+        return {
+          lots: firstLots,
+          price: snapToTick(firstPrice * mult, tick)
+        };
+      });
+      renderAddTiers();
+      onParamChange();
+      showToast('已依首筆單價逆向 1%、2%、3% 連鋪 3 檔');
+    }
+
+    function removeTier(idx) {
+      addTiers.splice(idx, 1);
+      renderAddTiers();
+      onParamChange();
+    }
+
+    function clearAllAddTiers() {
+      addTiers = [{ lots: 0, price: getFirstPrice() }];
+      renderAddTiers();
+      onParamChange();
+    }
+
+    function updateTierField(idx, field, rawVal) {
+      if (!addTiers[idx]) return;
+      if (field === 'lots') {
+        addTiers[idx].lots = Math.max(0, parseInt(rawVal) || 0);
+      } else if (field === 'price') {
+        addTiers[idx].price = Math.max(0.01, parseFloat(rawVal) || 0.01);
+      }
+      onParamChange();
+    }
+
+    function stepTierLots(idx, delta) {
+      if (!addTiers[idx]) return;
+      addTiers[idx].lots = Math.max(0, (addTiers[idx].lots || 0) + delta);
+      renderAddTiers();
+      onParamChange();
+    }
+
+    function stepTierPrice(idx, tickSteps) {
+      if (!addTiers[idx]) return;
+      const cur = addTiers[idx].price || getFirstPrice();
+      const tick = getTickSize(cur);
+      addTiers[idx].price = Math.max(tick, Math.round((cur + tickSteps * tick) * 100) / 100);
+      renderAddTiers();
+      onParamChange();
+    }
+
+    // 依首筆單價與做多/做空方向自動換算逆向 1% / 3% / 5% 並對齊升降單位
+    function applyTierReversePreset(idx, pct) {
+      if (!addTiers[idx]) return;
+      const firstPrice = getFirstPrice();
+      const tick = getTickSize(firstPrice);
+      const mult = direction === 'long' ? (1 - pct) : (1 + pct);
+      addTiers[idx].price = snapToTick(firstPrice * mult, tick);
+      if ((addTiers[idx].lots || 0) === 0) {
+        addTiers[idx].lots = getFirstLots();
+      }
+      renderAddTiers();
+      onParamChange();
+    }
+
+    function renderAddTiers() {
+      const container = document.getElementById('add-tiers-container');
+      const badge = document.getElementById('tier-count-badge');
+      const addBtn = document.getElementById('btn-add-tier');
+      const activeCount = addTiers.length;
+
+      badge.textContent = `已開 ${activeCount} / ${MAX_ADD_TIERS} 檔`;
+      if (activeCount >= MAX_ADD_TIERS) {
+        addBtn.disabled = true;
+        addBtn.className = 'px-2.5 py-1.5 rounded-lg bg-slate-700 text-[11px] font-bold text-slate-400 cursor-not-allowed';
+      } else {
+        addBtn.disabled = false;
+        addBtn.className = 'px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-[11px] font-bold text-white shadow transition';
+      }
+
+      const firstPrice = getFirstPrice();
+      container.innerHTML = '';
+
+      addTiers.forEach((tier, idx) => {
+        const tierNo = idx + 1;
+        const diffPct = firstPrice > 0 ? ((tier.price - firstPrice) / firstPrice) * 100 : 0;
+        const diffLabel = `${diffPct >= 0 ? '+' : ''}${diffPct.toFixed(2)}%`;
+
+        const box = document.createElement('div');
+        box.className = 'tier-box';
+        box.innerHTML = `
+          <div class="sub-header-row">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold text-white">第 ${tierNo} 檔加碼</span>
+              <span class="font-mono text-[11px] font-bold text-amber-300">較首筆 ${diffLabel}</span>
+            </div>
+
+            <div class="flex items-center gap-1 font-mono text-[11px] font-bold">
+              <button type="button" onclick="applyTierReversePreset(${idx}, 0.01)"
+                class="px-2 py-1 rounded bg-slate-900 hover:bg-slate-700 border border-slate-500 text-blue-300 transition">
+                逆向 1%
+              </button>
+              <button type="button" onclick="applyTierReversePreset(${idx}, 0.03)"
+                class="px-2 py-1 rounded bg-slate-900 hover:bg-slate-700 border border-slate-500 text-amber-300 transition">
+                逆向 3%
+              </button>
+              <button type="button" onclick="applyTierReversePreset(${idx}, 0.05)"
+                class="px-2 py-1 rounded bg-slate-900 hover:bg-slate-700 border border-slate-500 text-rose-300 transition">
+                逆向 5%
+              </button>
+              ${addTiers.length > 1 ? `
+                <button type="button" onclick="removeTier(${idx})" title="刪除此檔"
+                  class="ml-0.5 px-2 py-1 rounded bg-rose-950 hover:bg-rose-800 border border-rose-500/60 text-white transition">
+                  ✕
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- 2 欄嚴格對稱輸入格：加碼張數 & 加碼單價（與左側首筆張數、首筆單價完全一樣大、高度 46px） -->
+          <div class="sym-pair-grid">
+            <div>
+              <label class="block text-xs font-bold text-white mb-1.5">加碼張數</label>
+              <div class="sym-field-shell">
+                <button type="button" onclick="stepTierLots(${idx}, -1)" class="sym-step-btn">-1</button>
+                <input type="number" min="0" step="1" value="${tier.lots}"
+                  oninput="updateTierField(${idx}, 'lots', this.value)" class="sym-input-core">
+                <span class="sym-unit-tag">張</span>
+                <button type="button" onclick="stepTierLots(${idx}, 1)" class="sym-step-btn">+1</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-white mb-1.5">加碼單價</label>
+              <div class="sym-field-shell">
+                <button type="button" onclick="stepTierPrice(${idx}, -1)" class="sym-step-btn text-down-light">-1</button>
+                <input type="number" min="0.01" step="0.01" value="${fmtPrice(tier.price)}"
+                  oninput="updateTierField(${idx}, 'price', this.value)" class="sym-input-core">
+                <span class="sym-unit-tag">元</span>
+                <button type="button" onclick="stepTierPrice(${idx}, 1)" class="sym-step-btn text-up-light">+1</button>
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(box);
+      });
+    }
+
+    function applyExitPreset(key) {
+      const val = exitPresets[key];
+      if (!val) return;
+      document.getElementById('input-exit-price').value = fmtPrice(val);
+      onParamChange();
+    }
+
+    // 日結逐筆無條件捨去精算引擎（1 張 = 1,000 股）
+    function calcPosition(legs, exitPrice, dir, feeRate, taxRate) {
+      let totalLots = 0;
+      let entryAmount = 0;
+      let entryFees = 0;
+      let entryTax = 0;
+
+      legs.forEach(leg => {
+        if (leg.lots <= 0) return;
+        const shares = leg.lots * 1000;
+        const amt = Math.round(shares * leg.price);
+        const fee = amt > 0 ? Math.max(minFee, Math.floor(amt * feeRate)) : 0;
+        totalLots += leg.lots;
+        entryAmount += amt;
+        entryFees += fee;
+        if (dir === 'short') {
+          entryTax += Math.floor(amt * taxRate);
+        }
+      });
+
+      const totalShares = totalLots * 1000;
+      const mergedAvg = totalLots > 0 ? entryAmount / totalShares : 0;
+      const exitAmount = Math.round(totalShares * exitPrice);
+      const exitFee = (totalLots > 0 && exitAmount > 0) ? Math.max(minFee, Math.floor(exitAmount * feeRate)) : 0;
+      const exitTax = (dir === 'long' && totalLots > 0) ? Math.floor(exitAmount * taxRate) : 0;
+
+      let buyAmount = 0;
+      let buyFee = 0;
+      let sellAmount = 0;
+      let sellFee = 0;
+      let tax = 0;
+
+      if (dir === 'long') {
+        buyAmount = entryAmount;
+        buyFee = entryFees;
+        sellAmount = exitAmount;
+        sellFee = exitFee;
+        tax = exitTax;
+      } else {
+        sellAmount = entryAmount;
+        sellFee = entryFees;
+        tax = entryTax;
+        buyAmount = exitAmount;
+        buyFee = exitFee;
+      }
+
+      const totalBuyCost = buyAmount + buyFee;
+      const netSellProceeds = sellAmount - sellFee - tax;
+      const netPnL = netSellProceeds - totalBuyCost;
+      const roi = totalBuyCost > 0 ? (netPnL / totalBuyCost) * 100 : 0;
+      const totalFees = buyFee + sellFee;
+      const totalCost = totalFees + tax;
+      const investedCapital = dir === 'long' ? totalBuyCost : entryAmount;
+
+      return {
+        totalLots,
+        totalShares,
+        mergedAvg,
+        totalBuyCost,
+        netSellProceeds,
+        buyFee,
+        sellFee,
+        totalFees,
+        tax,
+        totalCost,
+        netPnL,
+        roi,
+        investedCapital
+      };
+    }
+
+    function findBreakeven(legs, dir, feeRate, taxRate) {
+      const valid = legs.filter(l => l.lots > 0);
+      if (valid.length === 0) return 0;
+      const shares = valid.reduce((s, l) => s + l.lots * 1000, 0);
+      const avg = valid.reduce((s, l) => s + l.lots * 1000 * l.price, 0) / shares;
+      const baseTick = getTickSize(avg);
+      let p = snapToTick(avg, baseTick);
+
+      if (dir === 'long') {
+        let guard = 0;
+        while (calcPosition(valid, p, 'long', feeRate, taxRate).netPnL <= 0 && guard < 4000) {
+          const step = getTickSize(p);
+          p = Math.round((p + step) * 100) / 100;
+          guard++;
+        }
+      } else {
+        let guard = 0;
+        while (calcPosition(valid, p, 'short', feeRate, taxRate).netPnL <= 0 && p > 0.01 && guard < 4000) {
+          const step = getTickSize(p - 0.001);
+          p = Math.max(0.01, Math.round((p - step) * 100) / 100);
+          guard++;
+        }
+      }
+      return p;
+    }
+
+    function onParamChange() {
+      saveState();
+      recalculate();
+    }
+
+    function recalculate() {
+      const discount = Math.max(0.1, parseFloat(document.getElementById('cfg-discount').value) || 2.8);
+      const feeRate = 0.001425 * (discount / 10);
+      const taxPct = parseFloat(document.getElementById('cfg-tax').value) || 0.1;
+      const taxRate = taxPct / 100;
+      const capWan = Math.max(1, parseFloat(document.getElementById('cfg-cap').value) || 100);
+      const capLimit = capWan * 10000;
+
+      document.getElementById('effective-fee-rate').textContent = `單邊 ${(feeRate * 100).toFixed(4)}%`;
+
+      const firstLots = getFirstLots();
+      const firstPrice = getFirstPrice();
+      const exitPrice = Math.max(0.01, parseFloat(document.getElementById('input-exit-price').value) || 23.15);
+
+      const tick = getTickSize(firstPrice);
+      document.getElementById('active-tick-display').textContent = `目前 ${tick.toFixed(2)} 元`;
+
+      const firstGross = Math.round(firstLots * 1000 * firstPrice);
+      document.getElementById('first-buy-est').textContent = `首筆金額：${fmtInt(firstGross)} 元`;
+
+      // 整合所有有效加碼檔位
+      const singleLegs = [{ lots: firstLots, price: firstPrice }];
+      const mergedLegs = [{ lots: firstLots, price: firstPrice }];
+      let addTotalLots = 0;
+      let addGross = 0;
+
+      addTiers.forEach(t => {
+        const lots = Math.max(0, parseInt(t.lots) || 0);
+        const price = Math.max(0.01, parseFloat(t.price) || 0.01);
+        if (lots > 0) {
+          mergedLegs.push({ lots, price });
+          addTotalLots += lots;
+          addGross += Math.round(lots * 1000 * price);
+        }
+      });
+
+      const resSingle = calcPosition(singleLegs, exitPrice, direction, feeRate, taxRate);
+      const resMerged = calcPosition(mergedLegs, exitPrice, direction, feeRate, taxRate);
+
+      const beSingle = findBreakeven(singleLegs, direction, feeRate, taxRate);
+      const beMerged = findBreakeven(mergedLegs, direction, feeRate, taxRate);
+      const resBeMerged = calcPosition(mergedLegs, beMerged, direction, feeRate, taxRate);
+
+      // 左右卡底部摘要同步
+      document.getElementById('left-foot-lots').textContent = `${firstLots} 張`;
+      document.getElementById('left-foot-be').textContent = `${fmtPrice(beSingle)} 元`;
+      document.getElementById('left-foot-exit').textContent = `${fmtPrice(exitPrice)} 元`;
+
+      document.getElementById('right-foot-addlots').textContent = `${addTotalLots} 張`;
+      document.getElementById('right-foot-addamt').textContent = `${fmtInt(addGross)} 元`;
+      document.getElementById('right-foot-totallots').textContent = `${resMerged.totalLots} 張`;
+
+      // 三道停損防線：短線止損 1%（依整合均價）、停損防線 3%（依首筆單價）、停損防線 5%（依首筆單價）
+      const mult = direction === 'long' ? 1 : -1;
+      const stop1Price = snapToTick(resMerged.mergedAvg * (1 - 0.01 * mult), tick);
+      const stop3Price = snapToTick(firstPrice * (1 - 0.03 * mult), tick);
+      const stop5Price = snapToTick(firstPrice * (1 - 0.05 * mult), tick);
+
+      exitPresets = {
+        be: beMerged,
+        stop1: stop1Price,
+        stop3: stop3Price,
+        stop5: stop5Price,
+        tp05: snapToTick(resMerged.mergedAvg * (1 + 0.005 * mult), tick),
+        tp10: snapToTick(resMerged.mergedAvg * (1 + 0.010 * mult), tick),
+        tp15: snapToTick(resMerged.mergedAvg * (1 + 0.015 * mult), tick),
+        tp20: snapToTick(resMerged.mergedAvg * (1 + 0.020 * mult), tick)
+      };
+
+      const resStop1 = calcPosition(mergedLegs, stop1Price, direction, feeRate, taxRate);
+      const resStop3 = calcPosition(mergedLegs, stop3Price, direction, feeRate, taxRate);
+      const resStop5 = calcPosition(mergedLegs, stop5Price, direction, feeRate, taxRate);
+
+      // 出場價膠囊徽章
+      const favTicks = direction === 'long'
+        ? Math.round((exitPrice - beMerged) / tick)
+        : Math.round((beMerged - exitPrice) / tick);
+      const vsFirstPct = ((exitPrice - firstPrice) / firstPrice) * 100;
+
+      const tickBadge = document.getElementById('exit-tick-badge');
+      if (resMerged.netPnL > 0) {
+        tickBadge.className = 'px-2 py-0.5 rounded-full bg-up-bg border border-up-border text-up-light';
+        tickBadge.textContent = `距損益線 +${favTicks} 檔`;
+      } else if (resMerged.netPnL < 0) {
+        tickBadge.className = 'px-2 py-0.5 rounded-full bg-down-bg border border-down-border text-down-light';
+        tickBadge.textContent = favTicks === 0 ? '損益線邊緣 0 檔' : `距損益線 -${Math.abs(favTicks)} 檔`;
+      } else {
+        tickBadge.className = 'px-2 py-0.5 rounded-full bg-slate-900 border border-slate-500 text-white';
+        tickBadge.textContent = '剛好打平 0 檔';
+      }
+      document.getElementById('exit-pct-badge').textContent = `較首筆 ${vsFirstPct >= 0 ? '+' : ''}${vsFirstPct.toFixed(2)}%`;
+
+      // 第三層指標 1：整合損益兩平線
+      document.getElementById('kpi-merged-be').textContent = fmtPrice(beMerged);
+      document.getElementById('kpi-be-profit').textContent = `轉正淨利 ${fmtSignedInt(resBeMerged.netPnL)}`;
+      document.getElementById('kpi-single-be').textContent = `原線 ${fmtPrice(beSingle)}`;
+
+      const shiftTicks = Math.round((beMerged - beSingle) / tick);
+      const shiftBadge = document.getElementById('kpi-be-shift');
+      if (shiftTicks === 0) {
+        shiftBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-slate-800 text-white border border-slate-600';
+        shiftBadge.textContent = '未移動 0 檔';
+      } else if ((direction === 'long' && shiftTicks < 0) || (direction === 'short' && shiftTicks > 0)) {
+        shiftBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-down-bg text-down-light border border-down-border';
+        shiftBadge.textContent = `優化 ${Math.abs(shiftTicks)} 檔`;
+      } else {
+        shiftBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-up-bg text-up-light border border-up-border';
+        shiftBadge.textContent = `上移 ${Math.abs(shiftTicks)} 檔`;
+      }
+
+      // 第三層指標 2：整合平均成本
+      const roundTripFrictionPct = (feeRate * 2 + taxRate) * 100;
+      const costIncludePrice = resMerged.mergedAvg * (1 + (feeRate * 2 + taxRate) * mult);
+      document.getElementById('kpi-total-lots-badge').textContent = `共 ${resMerged.totalLots} 張`;
+      document.getElementById('kpi-merged-avg').textContent = resMerged.mergedAvg.toFixed(3);
+      document.getElementById('kpi-cost-price').textContent = `含稅費 ${costIncludePrice.toFixed(3)}`;
+      document.getElementById('kpi-friction-pct').textContent = `單趟成本 ${roundTripFrictionPct.toFixed(2)}%`;
+
+      // 第三層指標 3：累計投入金額（資金水位監控）
+      const capPct = (resMerged.investedCapital / capLimit) * 100;
+      const remainCap = capLimit - resMerged.investedCapital;
+      document.getElementById('kpi-invested').textContent = `${fmtInt(resMerged.investedCapital)} 元`;
+      document.getElementById('cap-bar').style.width = `${Math.min(100, capPct)}%`;
+      document.getElementById('cap-limit-label').textContent = `上限 ${fmtInt(capWan)} 萬`;
+
+      const capBadge = document.getElementById('cap-badge');
+      const capBar = document.getElementById('cap-bar');
+      const capRemain = document.getElementById('cap-remain-label');
+      if (capPct > 100) {
+        capBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-up-bg text-up-light border border-up-border';
+        capBadge.textContent = `超限 ${capPct.toFixed(1)}%`;
+        capBar.className = 'h-full rounded-full bg-up transition-all duration-300';
+        capRemain.textContent = `超出 ${fmtInt(Math.abs(remainCap))} 元`;
+        capRemain.className = 'text-up-light font-bold';
+      } else if (capPct >= 80) {
+        capBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-amber-500/20 text-amber-200 border border-amber-400/50';
+        capBadge.textContent = `警戒 ${capPct.toFixed(1)}%`;
+        capBar.className = 'h-full rounded-full bg-amber-400 transition-all duration-300';
+        capRemain.textContent = `剩餘 ${fmtInt(remainCap)} 元`;
+        capRemain.className = 'text-amber-200 font-bold';
+      } else {
+        capBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-down-bg text-down-light border border-down-border';
+        capBadge.textContent = `安全 ${capPct.toFixed(1)}%`;
+        capBar.className = 'h-full rounded-full bg-down transition-all duration-300';
+        capRemain.textContent = `剩餘 ${fmtInt(remainCap)} 元`;
+        capRemain.className = 'text-slate-300';
+      }
+
+      // 第三層指標 4：三道停損防線預估虧損
+      document.getElementById('kpi-stop1-p').textContent = fmtPrice(stop1Price);
+      document.getElementById('kpi-stop1-l').textContent = `(${Math.round(resStop1.netPnL).toLocaleString('zh-TW')} 元)`;
+      document.getElementById('kpi-stop3-p').textContent = fmtPrice(stop3Price);
+      document.getElementById('kpi-stop3-l').textContent = `(${Math.round(resStop3.netPnL).toLocaleString('zh-TW')} 元)`;
+      document.getElementById('kpi-stop5-p').textContent = fmtPrice(stop5Price);
+      document.getElementById('kpi-stop5-l').textContent = `(${Math.round(resStop5.netPnL).toLocaleString('zh-TW')} 元)`;
+
+      // 更新價格攻防位置光譜條
+      updateSpectrum(stop5Price, stop3Price, stop1Price, resMerged.mergedAvg, beMerged, exitPrice, resMerged.netPnL);
+
+      // 第四層：模式一 vs 模式二 逐行對齊實戰對照卡
+      document.getElementById('m1-shares').textContent = `${resSingle.totalLots} 張（${fmtInt(resSingle.totalShares)} 股）`;
+      document.getElementById('m1-buy-cost').textContent = `${fmtInt(resSingle.totalBuyCost)} 元`;
+      document.getElementById('m1-sell-net').textContent = `${fmtInt(resSingle.netSellProceeds)} 元`;
+      document.getElementById('m1-friction').textContent = `${fmtInt(resSingle.totalCost)} 元（費 ${fmtInt(resSingle.totalFees)} + 稅 ${fmtInt(resSingle.tax)}）`;
+      setColorText('m1-roi', resSingle.roi, fmtSignedPct(resSingle.roi), 'font-extrabold');
+      setColorText('m1-pnl', resSingle.netPnL, fmtSignedInt(resSingle.netPnL), 'text-lg sm:text-xl font-extrabold');
+      document.getElementById('m1-be-foot').textContent = `${fmtPrice(beSingle)} 元`;
+
+      const pnlDiff = resMerged.netPnL - resSingle.netPnL;
+      const diffBadge = document.getElementById('m2-diff-badge');
+      diffBadge.textContent = `較未加碼 ${fmtSignedInt(pnlDiff)}`;
+      diffBadge.className = pnlDiff >= 0
+        ? 'px-2.5 py-0.5 rounded-full bg-up-bg border border-up-border font-mono text-xs font-bold text-up-light'
+        : 'px-2.5 py-0.5 rounded-full bg-down-bg border border-down-border font-mono text-xs font-bold text-down-light';
+
+      document.getElementById('m2-shares').textContent = `${resMerged.totalLots} 張（${fmtInt(resMerged.totalShares)} 股）`;
+      document.getElementById('m2-buy-cost').textContent = `${fmtInt(resMerged.totalBuyCost)} 元`;
+      document.getElementById('m2-sell-net').textContent = `${fmtInt(resMerged.netSellProceeds)} 元`;
+      document.getElementById('m2-friction').textContent = `${fmtInt(resMerged.totalCost)} 元（費 ${fmtInt(resMerged.totalFees)} + 稅 ${fmtInt(resMerged.tax)}）`;
+      setColorText('m2-roi', resMerged.roi, fmtSignedPct(resMerged.roi), 'font-extrabold');
+      setColorText('m2-pnl', resMerged.netPnL, fmtSignedInt(resMerged.netPnL), 'text-lg sm:text-xl font-extrabold');
+      setColorText('m2-diff-foot', pnlDiff, fmtSignedInt(pnlDiff), 'font-extrabold');
+
+      // 第五層：多價位快速階梯試算表
+      document.getElementById('ladder-active-tag').textContent = `目前試算出場單價：${fmtPrice(exitPrice)} 元`;
+      renderLadder(singleLegs, mergedLegs, exitPrice, firstPrice, tick, beSingle, beMerged, resMerged.mergedAvg, stop1Price, stop3Price, stop5Price, feeRate, taxRate);
+
+      // 組裝一鍵複製戰報摘要文字
+      const dirLabel = direction === 'long' ? '做多（先買後賣）' : '做空（先賣後買）';
+      latestReportText = [
+        `【當冲戰神特級奧義寶典戰報】`,
+        `方向：${dirLabel}｜手續費 ${discount} 折｜稅率 ${taxPct}%`,
+        `首筆部位：${firstLots} 張 @ ${fmtPrice(firstPrice)} 元`,
+        `整合部位：共 ${resMerged.totalLots} 張｜純均價 ${resMerged.mergedAvg.toFixed(3)} 元｜整合損益線 ${fmtPrice(beMerged)} 元`,
+        `累計投入：${fmtInt(resMerged.investedCapital)} 元（上限 ${fmtInt(capWan)} 萬，佔比 ${capPct.toFixed(1)}%）`,
+        `三道防線：1%止損 ${fmtPrice(stop1Price)}（${fmtSignedInt(resStop1.netPnL)}）｜3%防線 ${fmtPrice(stop3Price)}（${fmtSignedInt(resStop3.netPnL)}）｜5%防線 ${fmtPrice(stop5Price)}（${fmtSignedInt(resStop5.netPnL)}）`,
+        `模擬出場 @ ${fmtPrice(exitPrice)} 元：模式一 ${fmtSignedInt(resSingle.netPnL)}｜模式二 ${fmtSignedInt(resMerged.netPnL)}（報酬率 ${fmtSignedPct(resMerged.roi)}）`
+      ].join('\n');
+    }
+
+    function updateSpectrum(stop5, stop3, stop1, avg, be, exit, netPnL) {
+      document.getElementById('mark-stop5-val').textContent = fmtPrice(stop5);
+      document.getElementById('mark-stop3-val').textContent = fmtPrice(stop3);
+      document.getElementById('mark-stop1-val').textContent = fmtPrice(stop1);
+      document.getElementById('mark-avg-val').textContent = fmtPrice(avg);
+      document.getElementById('mark-be-val').textContent = fmtPrice(be);
+      document.getElementById('mark-exit-val').textContent = fmtPrice(exit);
+
+      const summary = document.getElementById('spectrum-summary');
+      if (netPnL > 0) {
+        summary.className = 'font-mono text-xs font-bold text-up-light';
+        summary.textContent = `目前出場價 ${fmtPrice(exit)} 位於【獲利收割區】（${fmtSignedInt(netPnL)}）`;
+      } else if ((direction === 'long' && exit <= stop5) || (direction === 'short' && exit >= stop5)) {
+        summary.className = 'font-mono text-xs font-bold text-rose-300';
+        summary.textContent = `警告：目前出場價已觸及【5% 停損防線】之外（${fmtSignedInt(netPnL)}）`;
+      } else if ((direction === 'long' && exit <= stop3) || (direction === 'short' && exit >= stop3)) {
+        summary.className = 'font-mono text-xs font-bold text-up-light';
+        summary.textContent = `警戒：目前出場價已跌破【3% 停損防線】（${fmtSignedInt(netPnL)}）`;
+      } else if ((direction === 'long' && exit <= stop1) || (direction === 'short' && exit >= stop1)) {
+        summary.className = 'font-mono text-xs font-bold text-down-light';
+        summary.textContent = `注意：目前出場價已觸及【1% 短線止損區】（${fmtSignedInt(netPnL)}）`;
+      } else {
+        summary.className = 'font-mono text-xs font-bold text-amber-300';
+        summary.textContent = `目前出場價 ${fmtPrice(exit)} 位於【損益線緩衝區】（${fmtSignedInt(netPnL)}）`;
+      }
+
+      // 將價位映射至 5% ~ 95% 軌道區間（統一以「左虧右賺」方向呈現）
+      const sign = direction === 'long' ? 1 : -1;
+      const toScore = p => (p - be) * sign;
+      const minScore = Math.min(toScore(stop5), toScore(exit)) * 1.15;
+      const maxScore = Math.max(Math.abs(toScore(stop5)) * 0.65, toScore(exit) * 1.25, 0.05);
+      const span = Math.max(0.01, maxScore - minScore);
+
+      const toPos = p => {
+        const ratio = (toScore(p) - minScore) / span;
+        return Math.max(4, Math.min(96, 4 + ratio * 92));
+      };
+
+      document.getElementById('mark-stop5').style.left = `${toPos(stop5)}%`;
+      document.getElementById('mark-stop3').style.left = `${toPos(stop3)}%`;
+      document.getElementById('mark-stop1').style.left = `${toPos(stop1)}%`;
+      document.getElementById('mark-avg').style.left = `${toPos(avg)}%`;
+      document.getElementById('mark-be').style.left = `${toPos(be)}%`;
+      document.getElementById('mark-exit').style.left = `${toPos(exit)}%`;
+    }
+
+    function setColorText(id, val, text, baseClass) {
+      const el = document.getElementById(id);
+      el.textContent = text;
+      const color = val > 0 ? 'text-up' : (val < 0 ? 'text-down' : 'text-white');
+      el.className = `${baseClass} ${color}`;
+    }
+
+    function renderLadder(singleLegs, mergedLegs, activeExit, firstPrice, tick, beSingle, beMerged, mergedAvg, stop1Price, stop3Price, stop5Price, feeRate, taxRate) {
+      const tbody = document.getElementById('ladder-tbody');
+      tbody.innerHTML = '';
+
+      const rows = [
+        { label: '停損防線（5%）', price: stop5Price, type: 'stop5' },
+        { label: '停損防線（3%）', price: stop3Price, type: 'stop3' },
+        { label: '短線止損（1%）', price: stop1Price, type: 'stop1' },
+        { label: '整合平均成本', price: snapToTick(mergedAvg, tick), type: 'avg' },
+        { label: '最小正獲利線（損益平衡）', price: beMerged, type: 'beMerged' },
+        { label: '未加碼損益線', price: beSingle, type: 'beSingle' },
+        { label: '順向 +0.5%', price: exitPresets.tp05, type: 'tp' },
+        { label: '順向 +1.0%', price: exitPresets.tp10, type: 'tp' },
+        { label: '順向 +1.5%', price: exitPresets.tp15, type: 'tp' },
+        { label: '順向 +2.0%', price: exitPresets.tp20, type: 'tp' }
+      ];
+
+      rows.forEach(row => {
+        const p = row.price;
+        const resS = calcPosition(singleLegs, p, direction, feeRate, taxRate);
+        const resM = calcPosition(mergedLegs, p, direction, feeRate, taxRate);
+        const tickDiff = Math.round((p - firstPrice) / tick);
+        const tickDiffStr = `${tickDiff >= 0 ? '+' : ''}${tickDiff} 檔`;
+        const isSelected = Math.abs(p - activeExit) < 0.0001;
+
+        let rowClass = 'hover:bg-slate-800/80 cursor-pointer transition-colors';
+        let tagClass = 'text-white';
+        if (row.type === 'stop5') {
+          rowClass = 'bg-rose-950/65 hover:bg-rose-900/75 cursor-pointer transition-colors';
+          tagClass = 'text-rose-200 font-extrabold';
+        } else if (row.type === 'stop3') {
+          rowClass = 'bg-up-bg/45 hover:bg-up-bg/65 cursor-pointer transition-colors';
+          tagClass = 'text-up-light font-bold';
+        } else if (row.type === 'stop1') {
+          rowClass = 'bg-down-bg/45 hover:bg-down-bg/65 cursor-pointer transition-colors';
+          tagClass = 'text-down-light font-bold';
+        } else if (row.type === 'beMerged') {
+          rowClass = 'bg-amber-500/15 hover:bg-amber-500/25 cursor-pointer transition-colors';
+          tagClass = 'text-amber-200 font-extrabold';
+        } else if (row.type === 'beSingle') {
+          tagClass = 'text-blue-300 font-bold';
+        }
+
+        if (isSelected) {
+          rowClass += ' ring-1 ring-inset ring-blue-400 bg-blue-500/20';
+        }
+
+        const sCls = resS.netPnL > 0 ? 'text-up-light' : (resS.netPnL < 0 ? 'text-down-light' : 'text-white');
+        const mCls = resM.netPnL > 0 ? 'text-up font-extrabold' : (resM.netPnL < 0 ? 'text-down font-extrabold' : 'text-white');
+
+        const tr = document.createElement('tr');
+        tr.className = rowClass;
+        tr.onclick = () => {
+          document.getElementById('input-exit-price').value = fmtPrice(p);
+          onParamChange();
+        };
+
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-sans ${tagClass}">${row.label}</td>
+          <td class="py-3 px-4 text-right font-extrabold text-white">${fmtPrice(p)} 元</td>
+          <td class="py-3 px-4 text-right text-slate-200">${tickDiffStr}</td>
+          <td class="py-3 px-4 text-right ${sCls}">${fmtSignedInt(resS.netPnL)}</td>
+          <td class="py-3 px-4 text-right ${mCls}">${fmtSignedInt(resM.netPnL)}</td>
+          <td class="py-3 px-4 text-right ${mCls}">${fmtSignedPct(resM.roi)}</td>
+          <td class="py-3 px-4 text-center font-sans">
+            <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold ${isSelected ? 'bg-blue-600 text-white' : 'bg-slate-800 border border-slate-500 text-white'}">
+              ${isSelected ? '目前試算' : '帶入價位'}
+            </span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      syncDirectionButtons();
+      syncMinFeeButtons();
+      renderAddTiers();
+      recalculate();
+    });
+  </script>
+</body>
+</html>
